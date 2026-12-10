@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VialNet 4 Status</title>
+<style>
+  body {
+    margin: 0; height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+    background: radial-gradient(circle at 20% 20%, #143642 0%, #09151e 55%, #050a0f 100%);
+    color: #e6edf3; font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+  #value { font-size: 72px; font-weight: 600; }
+  .true { color: #22c47a; } .false { color: #ff5c5c; }
+  p { color: #8aa0b0; margin: 0; }
+</style>
+</head>
+<body>
+  <div id="value">…</div>
+  <p id="label">VialNet 4 server status</p>
+  <script>
+    fetch('/status.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(r => r.json())
+      .then(d => {
+        const v = d === true || d.online === true;
+        const el = document.getElementById('value');
+        el.textContent = String(v);
+        el.className = String(v);
+        document.getElementById('label').textContent = v ? 'Servers operational' : 'Servers down';
+      })
+      .catch(() => { document.getElementById('value').textContent = 'error'; });
+  </script>
+</body>
+</html>
